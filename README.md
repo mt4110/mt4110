@@ -19,6 +19,7 @@
 - [veil-decoy](https://github.com/mt4110/veil-decoy) — 内部不正やソースコード流出を検知・監視するためのゼロトラスト防衛ツールです。本物と区別のつかない偽のAPIキー（ハニートークン）を生成し、コードベースや環境変数に紛れ込ませます。万が一コード泥棒がそのキーを利用した場合、即座にアクセス元の情報をトラッキングしてアラートを発出。
 - [veil-drop](https://github.com/mt4110/veil-drop) — 短いテキスト（APIキー等、パスワード）を暗号化し、URLで共有するツールです。Rust CLIがAES-256-GCMで暗号化し、受信ページがブラウザー内のWeb Crypto APIで復号します。
 - [veil-keeper](https://github.com/mt4110/veil-keeper) — Read-only systemd cgroup planning and isolated nftables verification in Rust
+- [veil-lure](https://github.com/mt4110/veil-lure) — AI攻撃エージェントをおとりで見つけて足止めする、ローカル完結の小さなサーバ。偽の管理画面や文書に人が踏まない隠し指示を置き、それに従ったアクセスだけを記録する。Rustの単一バイナリ。テレメトリーなし。
 - [veil-rs](https://github.com/mt4110/veil-rs) — コード・ログ内のシークレットや個人情報（PII）を検出・マスキングするRust製CLI。不完全なスキャンをエラーとして扱い、署名付きローカルRulePackに対応。
 - [veil-tell](https://github.com/mt4110/veil-tell) — CLIが外のどこに何を送ろうとしたかを一覧で見せ、知らない送り先だけ止めるラッパー。sudo不要・ローカル完結・テレメトリーなし。
 - [veil-vault](https://github.com/mt4110/veil-vault) — 取得された瞬間にKVから物理削除される、完全ゼロトラストな「一回読み切り型」シークレットブローカー。中継サーバーに痕跡を一切残さない自己破壊APIです。
