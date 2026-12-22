@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-labelledby="hero-light-title hero-light-desc">
+  <title id="hero-light-title">mt4110 — Systems &amp; Security Engineering in Rust / eBPF</title>
+  <desc id="hero-light-desc">Zero-Trust Architecture, Disposable Virtual Labs, and Rapid Product Shipping</desc>
+  <defs>
+    <linearGradient id="bg-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="55%" stop-color="#f1f5f9" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+
+    <radialGradient id="glow-cyan-light" cx="82%" cy="42%" r="38%">
+      <stop offset="0%" stop-color="#0891b2" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#0891b2" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="glow-emerald-light" cx="72%" cy="76%" r="32%">
+      <stop offset="0%" stop-color="#059669" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#059669" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="accent-line-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0891b2" stop-opacity="0.85" />
+      <stop offset="60%" stop-color="#059669" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#059669" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="trace-line-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0891b2" stop-opacity="0.2" />
+      <stop offset="50%" stop-color="#0891b2" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.7" />
+    </linearGradient>
+
+    <pattern id="grid-light" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#cbd5e1" stroke-width="0.7" stroke-opacity="0.48" />
+    </pattern>
+
+    <clipPath id="card-clip-light">
+      <rect x="0" y="0" width="1200" height="280" rx="14" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#card-clip-light)">
+    <!-- Base & Subtle Ambient Gradients -->
+    <rect width="1200" height="280" fill="url(#bg-light)" />
+    <rect width="1200" height="280" fill="url(#grid-light)" />
+    <rect width="1200" height="280" fill="url(#glow-cyan-light)" />
+    <rect width="1200" height="280" fill="url(#glow-emerald-light)" />
+
+    <!-- Right-side Minimal Zero-Trust Topology & Signal Decoration -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Outer Boundary Arcs -->
+      <circle cx="1004" cy="140" r="112" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 6" />
+      <circle cx="1004" cy="140" r="78" stroke="#bae6fd" stroke-width="1.2" />
+      <circle cx="1004" cy="140" r="44" stroke="#a7f3d0" stroke-width="1.1" />
+
+      <!-- Orthogonal & Diagonal Signal Paths -->
+      <path d="M 824 90 L 886 90 L 922 122 L 972 122" stroke="url(#trace-line-light)" stroke-width="1.3" />
+      <path d="M 844 140 L 956 140" stroke="#0891b2" stroke-width="1.1" stroke-opacity="0.42" />
+      <path d="M 824 190 L 886 190 L 922 158 L 972 158" stroke="#059669" stroke-width="1.2" stroke-opacity="0.45" />
+      <path d="M 1036 140 L 1092 140 L 1122 108 L 1156 108" stroke="#0891b2" stroke-width="1.2" stroke-opacity="0.48" />
+      <path d="M 1036 140 L 1092 140 L 1122 172 L 1156 172" stroke="#059669" stroke-width="1.2" stroke-opacity="0.45" />
+
+      <!-- Subtle Waveform Line -->
+      <path d="M 816 238 L 868 238 L 882 226 L 894 248 L 906 218 L 918 244 L 930 232 L 944 238 L 1156 238" stroke="#0891b2" stroke-width="1" stroke-opacity="0.3" />
+    </g>
+
+    <!-- Topology Nodes -->
+    <g>
+      <circle cx="824" cy="90" r="3" fill="#0891b2" fill-opacity="0.78" />
+      <circle cx="844" cy="140" r="2.5" fill="#0284c7" fill-opacity="0.6" />
+      <circle cx="824" cy="190" r="3" fill="#059669" fill-opacity="0.72" />
+      <circle cx="922" cy="122" r="2.5" fill="#0891b2" fill-opacity="0.82" />
+      <circle cx="922" cy="158" r="2.5" fill="#059669" fill-opacity="0.78" />
+      <rect x="993" y="129" width="22" height="22" rx="4" transform="rotate(45 1004 140)" fill="#f8fafc" stroke="#0891b2" stroke-width="1.5" />
+      <circle cx="1004" cy="140" r="4" fill="#059669" />
+      <circle cx="1156" cy="108" r="3" fill="#0891b2" fill-opacity="0.78" />
+      <circle cx="1156" cy="172" r="3" fill="#059669" fill-opacity="0.72" />
+    </g>
+
+    <!-- Left Accent Spine -->
+    <rect x="44" y="54" width="2.5" height="172" rx="1.25" fill="url(#accent-line-light)" />
+
+    <!-- Eyebrow Metadata -->
+    <circle cx="72" cy="64" r="3.5" fill="#059669" />
+    <text x="86" y="68" fill="#475569" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.8">
+      SYSTEMS // KERNEL // ZERO-TRUST
+    </text>
+
+    <!-- Main Handle -->
+    <text x="68" y="132" fill="#0f172a" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="54" font-weight="700" letter-spacing="-1.2">
+      mt4110
+    </text>
+
+    <!-- Catchcopy -->
+    <text x="68" y="176" fill="#334155" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="500" letter-spacing="0.1">
+      Systems &amp; Security Engineering in <tspan fill="#0e7490" font-weight="600">Rust / eBPF</tspan>
+    </text>
+
+    <!-- Divider Rule Under Catchcopy -->
+    <line x1="68" y1="196" x2="540" y2="196" stroke="url(#accent-line-light)" stroke-width="1.2" />
+
+    <!-- Subcopy -->
+    <text x="68" y="222" fill="#475569" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="12.5" letter-spacing="0.2">
+      Zero-Trust Architecture <tspan fill="#94a3b8">|</tspan> Disposable Virtual Labs <tspan fill="#94a3b8">|</tspan> Rapid Product Shipping
+    </text>
+  </g>
+
+  <!-- Crisp Outer Border -->
+  <rect x="0.5" y="0.5" width="1199" height="279" rx="13.5" fill="none" stroke="#cbd5e1" stroke-width="1" />
+</svg>

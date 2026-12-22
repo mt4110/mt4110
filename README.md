@@ -1,10 +1,99 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg" />
+  <img alt="mt4110 — Systems &amp; Security Engineering in Rust / eBPF" src="assets/hero-dark.svg" width="100%" />
+</picture>
+
+**日本語** | [English](README.en.md)
+
 # mt4110
 
-Maakie（mt4110）です。ローカルで使えるセキュリティOSS（Veilシリーズ）を作っています。
-下は公開リポジトリの一覧です。各リポジトリへのリンクと説明を載せています。
-毎日 9:17（日本時間）ごろに自動で更新します。
+車輪の再発明を恐れず、低レイヤからアプリケーションまで小さく作り、使い捨ての仮想環境（Disposable Sandbox）で壊して確かめる。
+得られた挙動と詰まりどころを、検証ログおよび一次情報の技術記事として還元することを軸に開発しています。
 
-<!-- 肩書き・所属・連絡先は、公開情報だけでは断定できないので書いていません。足すときはこのコメントを消して、上の自己紹介に1行足してください。 -->
+> ハードウェア系のセキュリティも課題として取り組んでいますが、性質上こちらは非公開としています。悪しからずご了承ください。
+
+<img src="assets/divider.svg" alt="" width="100%" />
+
+## Core Focus: `Veil-*` Security & Zero-Trust Suite
+
+```mermaid
+flowchart LR
+  subgraph Edge["Edge / Secret Exchange"]
+    vault["veil-vault<br/>CF Workers 1-Shot KV"]
+    drop["veil-drop<br/>AES-256-GCM URL Share"]
+    fence["leak-fence<br/>API Response &amp; Quota Guard"]
+    zt["zt-gateway<br/>Local File Sanitize &amp; Sign"]
+  end
+
+  subgraph Observe["Observe / Deception"]
+    lure["veil-lure<br/>AI Agent Decoy"]
+    decoy["veil-decoy<br/>Honeytoken Trap"]
+    tell["veil-tell<br/>CLI Egress Wrapper"]
+    pace["veil-pace<br/>Synthetic TTD Lab"]
+  end
+
+  subgraph Enforce["Protect / Enforce"]
+    warden["veil-warden<br/>eBPF Process &amp; Net Guard"]
+    rs["veil-rs<br/>Secret &amp; PII Scanner"]
+    keeper["veil-keeper<br/>cgroup &amp; nftables Verifier"]
+    dbguard["veil-db-guard<br/>RDS Path &amp; Auth Guard"]
+  end
+
+  subgraph Lab["Disposable Virtual Labs"]
+    arena["veil-arena<br/>eBPF / kind Sandbox"]
+    pivot["veil-pivot<br/>VPN vs Zero-Trust Lab"]
+  end
+
+  Edge --> Observe --> Enforce
+  Lab -.->|"verify &amp; break"| Observe
+  Lab -.->|"verify &amp; break"| Enforce
+```
+
+> 防御・検証・技術記事化を目的として、仮想環境上で境界挙動を切り分けて確かめる実験・OSSコンポーネント群です。
+
+| Repository | Layer | Role | Status |
+| :--- | :--- | :--- | :--- |
+| [veil-vault](https://github.com/mt4110/veil-vault) | Edge / Exchange | Cloudflare Workers 上で初回取得時に KV から物理削除される一回読み切り型シークレットブローカー | `Active` |
+| [veil-drop](https://github.com/mt4110/veil-drop) | Edge / Exchange | Rust CLI の AES-256-GCM 暗号化とブラウザ Web Crypto API 復号による短文シークレット共有 | `Active` |
+| [leak-fence](https://github.com/mt4110/leak-fence) | Edge / Exchange | API レスポンス送信前に権限外フィールドや取得枠超過を検査・遮断する Rust / Workers OSS | `Active` |
+| [zt-gateway](https://github.com/mt4110/zt-gateway) | Edge / Exchange | ファイルの走査・サニタイズ・署名・暗号化・検証を行うローカルファイル交換ゲートウェイ | `Active` |
+| [veil-decoy](https://github.com/mt4110/veil-decoy) | Observe / Deception | 本物と同等の偽 API キーを配置し、不正利用時のアクセス元追跡とアラートを行う防衛ツール | `Active` |
+| [veil-tell](https://github.com/mt4110/veil-tell) | Observe / Deception | CLI の外部送信先を可視化し、未知の宛先を sudo 不要・ローカル完結で遮断するラッパー | `Active` |
+| [veil-lure](https://github.com/mt4110/veil-lure) | Observe / Deception | 偽の管理画面・文書で AI 攻撃エージェントのアクセスを検知・足止めする単一バイナリおとりサーバ | `Experimental` |
+| [veil-pace](https://github.com/mt4110/veil-pace) | Observe / Deception | bubblewrap と seccomp の閉じた Linux 環境でイベント間隔別の検知時間（TTD）を比較する検証ラボ | `Experimental` |
+| [veil-warden](https://github.com/mt4110/veil-warden) | Protect / Enforce | Linux カーネル eBPF で不審プロセス・不正通信を検知・遮断し、TUI で可視化する防衛ツール | `Active` |
+| [veil-rs](https://github.com/mt4110/veil-rs) | Protect / Enforce | コード・ログ内のシークレットと PII を検出し、署名付きローカル RulePack に対応する Rust CLI | `Active` |
+| [veil-keeper](https://github.com/mt4110/veil-keeper) | Protect / Enforce | Rust による読み取り専用の systemd cgroup 計画と隔離された nftables 検証ツール | `Active` |
+| [veil-db-guard](https://github.com/mt4110/veil-db-guard) | Protect / Enforce | 既存 Amazon RDS の認証・接続経路・防御設定の構築と検証を支援するローカルファースト OSS | `Active` |
+| [veil-arena](https://github.com/mt4110/veil-arena) | Virtual Testbed | ホスト OS を汚さず eBPF / Rust を検証できる単一ノード / kind ベースの使い捨て仮想環境 | `Active` |
+| [veil-pivot](https://github.com/mt4110/veil-pivot) | Virtual Testbed | 境界型 VPN とアプリ単位ゼロトラストの横移動耐性を合成データで比較計測する閉じた検証ラボ | `Experimental` |
+
+<img src="assets/divider.svg" alt="" width="100%" />
+
+## Released Products / Apps
+
+低レイヤのシステム開発だけでなく、企画・実装・ストア審査・リリースまでを個人で完結させた公開プロダクトです。
+
+| Product | Platform | Summary | Store |
+| :--- | :--- | :--- | :--- |
+| **Neural-pulse ~ 天啓の廻り** | iOS | 企画・設計・実装・App Store リリースまで個人で完結させたパズルゲーム | [App Store](https://apps.apple.com/jp/app/neural-pulse-%E5%A4%A9%E5%95%93%E3%81%AE%E5%BB%BB%E3%82%8A/id6837266634) |
+
+<img src="assets/divider.svg" alt="" width="100%" />
+
+## Tech Stack & Verification Workflow
+
+| Domain | Core Stack |
+| :--- | :--- |
+| **Systems & Security** | Rust, Linux Kernel / eBPF (`aya`), Zero-Trust Networking, `nftables` / `seccomp` |
+| **Cloud & Edge** | Cloudflare Workers, Kubernetes (`kind`), Terraform |
+| **App & Interactive** | Swift / SwiftUI, Tauri, TypeScript, Unity |
+
+<img src="assets/divider.svg" alt="" width="100%" />
+
+## Public Repository Index
+
+公開リポジトリの一覧は、毎日 09:17（JST）ごろに自動同期されます。
 
 <!-- REPOS:START -->
 <!-- この範囲は scripts/update_readme.py が上書きします。手で編集しないでください。 -->
