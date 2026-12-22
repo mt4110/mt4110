@@ -4,10 +4,14 @@
   <img alt="mt4110 — Systems &amp; Security Engineering in Rust / eBPF" src="assets/hero-dark.svg" width="100%" />
 </picture>
 
+**日本語** | [English](README.en.md)
+
 # mt4110
 
 車輪の再発明を恐れず、低レイヤからアプリケーションまで小さく作り、使い捨ての仮想環境（Disposable Sandbox）で壊して確かめる。
 得られた挙動と詰まりどころを、検証ログおよび一次情報の技術記事として還元することを軸に開発しています。
+
+> ハードウェア系のセキュリティも課題として取り組んでいますが、性質上こちらは非公開としています。悪しからずご了承ください。
 
 <img src="assets/divider.svg" alt="" width="100%" />
 
