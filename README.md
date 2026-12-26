@@ -109,6 +109,7 @@ flowchart LR
 - [veil-drop](https://github.com/mt4110/veil-drop) — 短いテキスト（APIキー等、パスワード）を暗号化し、URLで共有するツールです。Rust CLIがAES-256-GCMで暗号化し、受信ページがブラウザー内のWeb Crypto APIで復号します。
 - [veil-keeper](https://github.com/mt4110/veil-keeper) — Read-only systemd cgroup planning and isolated nftables verification in Rust
 - [veil-lure](https://github.com/mt4110/veil-lure) — AI攻撃エージェントをおとりで見つけて足止めする、ローカル完結の小さなサーバ。偽の管理画面や文書に人が踏まない隠し指示を置き、それに従ったアクセスだけを記録する。Rustの単一バイナリ。テレメトリーなし。
+- [veil-mesh-consensus](https://github.com/mt4110/veil-mesh-consensus) — Autonomous mesh defense & attack extermination bridging Byzantine-resilient QUIC consensus (Ed25519 + Multi-Sig QuorumCertificate)…
 - [veil-pace](https://github.com/mt4110/veil-pace) — Isolated synthetic-pace detection timing lab in Rust for comparing TTD, stage lead time…
 - [veil-pivot](https://github.com/mt4110/veil-pivot) — VPN機器が破られた後、攻撃者はどこまで届くのか。境界型VPNとアプリ単位のゼロトラストを閉じたラボに並べ、合成データだけで侵入、認証情報とセッションの使い回し、横移動、バックアップ破壊を再現する。
 - [veil-rs](https://github.com/mt4110/veil-rs) — コード・ログ内のシークレットや個人情報（PII）を検出・マスキングするRust製CLI。不完全なスキャンをエラーとして扱い、署名付きローカルRulePackに対応。
@@ -166,7 +167,7 @@ CLI、テンプレート、CI や作業の補助など、開発の手元で使�
 開発を止めたリポジトリと、反例として残しているものです。
 
 <details>
-<summary>アーカイブ（10件）</summary>
+<summary>アーカイブ（9件）</summary>
 
 - [drop-squash](https://github.com/mt4110/drop-squash)
 - [musubi-foundation](https://github.com/mt4110/musubi-foundation) — Source-of-truth docs for MUSUBI: constitution, glossary, whitepaper drafts, ADRs, and architecture diagrams.
@@ -177,7 +178,6 @@ CLI、テンプレート、CI や作業の補助など、開発の手元で使�
 - [veil-blackhole](https://github.com/mt4110/veil-blackhole) — Archived research prototype for read-only macOS DNS observation and offline replay. No traffic blocking.
 - [veil-env](https://github.com/mt4110/veil-env) — 平文の .env を撲滅するゼロトラストCLI。外部ボルトからメモリへ直接シークレットを引き込み、子プロセスへ安全に注入します。
 - [veil-L7](https://github.com/mt4110/veil-L7) — Veilシリーズの研究記録（開発見送り・アーカイブ済み）。クラウドDBの個人データ保護案を調査し、既存のOSSで足りる部分と残る課題から見送りを判断した記録と、旧案の設計メモを残しています。
-- [veil-mesh-consensus](https://github.com/mt4110/veil-mesh-consensus) — Autonomous mesh defense & attack extermination bridging Byzantine-resilient QUIC consensus (Ed25519 + Multi-Sig QuorumCertificate)…
 
 </details>
 
