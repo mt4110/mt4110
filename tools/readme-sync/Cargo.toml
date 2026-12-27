@@ -1,0 +1,6 @@
+[package]
+name = "readme-sync"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Pure-Rust profile README repository index generator for mt4110"

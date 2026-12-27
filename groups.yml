@@ -66,6 +66,14 @@ fallback:
 # ローカルで完成形を見るときだけ --overlay-assignments でこの表を足す。
 assignments:
   # group-veil
+  - repo: veil-presign
+    topic: group-veil
+  - repo: veil-proxy
+    topic: group-veil
+  - repo: veil-amnesia
+    topic: group-veil
+  - repo: veil-mesh-consensus
+    topic: group-veil
   - repo: veil-rs
     topic: group-veil
   - repo: veil-drop
@@ -77,6 +85,12 @@ assignments:
   - repo: veil-db-guard
     topic: group-veil
   - repo: veil-decoy
+    topic: group-veil
+  - repo: veil-lure
+    topic: group-veil
+  - repo: veil-pace
+    topic: group-veil
+  - repo: veil-pivot
     topic: group-veil
   - repo: veil-vault
     topic: group-veil
