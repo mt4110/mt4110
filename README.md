@@ -121,6 +121,7 @@ flowchart LR
 - [leak-fence](https://github.com/mt4110/leak-fence) — LeakFenceは、APIが他人のレコード・許可していない項目・取得枠を超えるデータを返す前に止める、Rust／Cloudflare Workers向けセキュリティOSSです。既存の認証・認可へ接続し、送信前に内容と永続取得枠を検査。
 - [veil-amnesia](https://github.com/mt4110/veil-amnesia) — Pure-Rust ephemeral encrypted Linux /dev/fuse workspace with deterministic cryptographic key erasure
 - [veil-arena](https://github.com/mt4110/veil-arena) — ホストOSを壊さず安全に検証できるeBPF/Rust用の使い捨てサンドボックス環境（特権単一ノード/kindによるk8s）を構築。veil-arenaのセットアップとテストを即座に開始します。
+- [veil-blackhole](https://github.com/mt4110/veil-blackhole) — Archived research prototype for read-only macOS DNS observation and offline replay. No traffic blocking.
 - [veil-db-guard](https://github.com/mt4110/veil-db-guard) — 既存RDSの認証・接続経路・防御設定の構築と検証を支援するローカルファーストOSS
 - [veil-decoy](https://github.com/mt4110/veil-decoy) — 内部不正やソースコード流出を検知・監視するためのゼロトラスト防衛ツールです。本物と区別のつかない偽のAPIキー（ハニートークン）を生成し、コードベースや環境変数に紛れ込ませます。万が一コード泥棒がそのキーを利用した場合、即座にアクセス元の情報をトラッキングしてアラートを発出。
 - [veil-drop](https://github.com/mt4110/veil-drop) — 短いテキスト（APIキー等、パスワード）を暗号化し、URLで共有するツールです。Rust CLIがAES-256-GCMで暗号化し、 受信ページがブラウザー内のWeb Crypto APIで復号します。
@@ -186,7 +187,7 @@ CLI、テンプレート、CI や作業の補助など、開発の手元で使�
 開発を止めたリポジトリと、反例として残しているものです。
 
 <details>
-<summary>アーカイブ（9件）</summary>
+<summary>アーカイブ（8件）</summary>
 
 - [drop-squash](https://github.com/mt4110/drop-squash)
 - [musubi-foundation](https://github.com/mt4110/musubi-foundation) — Source-of-truth docs for MUSUBI: constitution, glossary, whitepaper drafts, ADRs, and architecture diagrams.
@@ -194,7 +195,6 @@ CLI、テンプレート、CI や作業の補助など、開発の手元で使�
 - [pi-musubi-core](https://github.com/mt4110/pi-musubi-core) — A Web3 dating dApp on Pi Network. Utilizing escrow payments to eliminate bots and ensure authentic matchmaking.
 - [sns-signal-studio](https://github.com/mt4110/sns-signal-studio) — Alpha: openCrawお試しを強調したSNSニッチ探索と1分動画生成スタジオ (OpenClaw + Claude + Sora)
 - [software-satellite-lab](https://github.com/mt4110/software-satellite-lab) — ソフトウェア開発特化のサテライトシステム実験室
-- [veil-blackhole](https://github.com/mt4110/veil-blackhole) — Archived research prototype for read-only macOS DNS observation and offline replay. No traffic blocking.
 - [veil-env](https://github.com/mt4110/veil-env) — 平文の .env を撲滅するゼロトラストCLI。外部ボルトからメモリへ直接シークレットを引き込み、子プロセスへ安全に注入します。
 - [veil-L7](https://github.com/mt4110/veil-L7) — Veilシリーズの研究記録（開発見送り・アーカイブ済み）。クラウドDBの個人データ保護案を調査し、既存のOSSで足りる部分と残る課題から見送りを判断した記録と、旧案の設計メモを残しています。
 
@@ -204,6 +204,7 @@ CLI、テンプレート、CI や作業の補助など、開発の手元で使�
 
 グループ用トピックがまだ付いていない公開リポジトリです。topic を付けると、次回の更新で各グループへ移ります。
 
+- [osv-concierge](https://github.com/mt4110/osv-concierge) — 開発者がセキュリティの専門家でなくても、日々の開発に水際対策を取り入れられる、無料・ローカル完結型のセキュリティツール。コミット前の異変検知から、依存関係、コード、設定、コンテナ、配布物の検査、修正候補の検証までを支援する。
 - [repotick](https://github.com/mt4110/repotick) — 開発フォルダの依存関係を手動で点検する macOS アプリ
 
 <!-- REPOS:END -->
